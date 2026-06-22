@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node seed.js",
-    "test-db": "node test-db.js"
+    "test-db": "node test-db.js",
+    "generate-chat-log": "node generate_transcript.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
