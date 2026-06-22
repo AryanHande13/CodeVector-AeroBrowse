@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroBrowse - Real-time Fast Product Engine</title>
+  <meta name="description" content="High performance cursor-paginated product catalog built with Node.js and MySQL">
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Vanilla CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glowing blobs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">⚡</span>
+        <h1>AeroBrowse</h1>
+      </div>
+      <p class="header-tagline">Browsing 200,000+ products with drift-free stable cursor pagination</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Sidebar Control Center -->
+      <aside class="sidebar-panel glass">
+        <div class="panel-section">
+          <h2>📊 Performance Tracker</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Query Time</span>
+              <span class="stat-value" id="stat-latency">-- ms</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Products Loaded</span>
+              <span class="stat-value" id="stat-loaded">0</span>
+            </div>
+          </div>
+          <div class="validator-card" id="validator-status">
+            <span class="validator-dot"></span>
+            <span class="validator-text">Pagination Stable (No Duplicates)</span>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>⚙️ Real-time Simulator</h2>
+          <p class="section-desc">Test shifting pagination by adding products while browsing.</p>
+          
+          <button id="btn-simulate-bulk" class="btn btn-secondary">
+            <span class="btn-icon">⚡</span> Inject 50 New Products
+          </button>
+          <div id="simulator-feedback" class="simulator-feedback" style="display: none;"></div>
+          
+          <div class="simulation-form-container">
+            <h3>Add Single Product</h3>
+            <form id="form-add-product">
+              <div class="form-group">
+                <label for="prod-name">Product Name</label>
+                <input type="text" id="prod-name" required placeholder="e.g. Ergonomic Monitor Arm">
+              </div>
+              <div class="form-group">
+                <label for="prod-category">Category</label>
+                <select id="prod-category" required>
+                  <option value="">Select Category</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prod-price">Price ($)</label>
+                <input type="number" id="prod-price" step="0.01" min="0" required placeholder="e.g. 149.99">
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Insert Product</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <section class="content-panel">
+        <!-- Category Filter Section -->
+        <div class="filter-bar glass">
+          <span class="filter-title">Categories:</span>
+          <div id="category-pills" class="category-pills">
+            <button class="pill active" data-category="all">All Products</button>
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+        <!-- Products List Grid -->
+        <div id="products-grid" class="products-grid">
+          <!-- Skeletons loaded on initial fetch -->
+        </div>
+
+        <!-- Load More Section -->
+        <div class="pagination-container">
+          <button id="btn-load-more" class="btn btn-primary btn-large" style="display: none;">
+            Load More Products
+          </button>
+          <div id="end-message" class="end-message" style="display: none;">
+            ✨ You've reached the end of the catalog (200,000+ items scanned).
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
